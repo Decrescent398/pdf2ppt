@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PDF → PPT</title>
+<link rel="modulepreload" href="/vendor/pdf.min.mjs">
+<style>
+  :root { color-scheme: light dark; --accent: #2563eb; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; font: 15px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: Canvas; color: CanvasText; }
+  main { width: min(640px, 92vw); }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  p.sub { margin: 0 0 20px; opacity: .65; }
+  input[type=url] { width: 100%; padding: 12px 14px; font: inherit; border: 1px solid color-mix(in srgb, CanvasText 25%, transparent); border-radius: 10px; background: transparent; color: inherit; }
+  input[type=url]:focus { outline: 2px solid var(--accent); border-color: transparent; }
+  .row { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
+  button, label.file { padding: 11px 16px; font: inherit; font-weight: 600; border-radius: 10px; border: 0; cursor: pointer; }
+  button.primary { background: var(--accent); color: #fff; }
+  button.secondary { background: color-mix(in srgb, CanvasText 10%, transparent); color: inherit; }
+  label.file { background: transparent; font-weight: 500; opacity: .75; text-decoration: underline; padding-left: 4px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .bar { height: 6px; margin-top: 18px; border-radius: 3px; background: color-mix(in srgb, CanvasText 10%, transparent); overflow: hidden; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .15s; }
+  #status { margin-top: 8px; min-height: 1.5em; font-size: 14px; opacity: .8; }
+  #status a { color: var(--accent); font-weight: 600; }
+  .err { color: #dc2626; opacity: 1 !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PDF → PPT</h1>
+  <p class="sub">Each PDF page becomes one slide image, in order. The conversion runs in your browser.</p>
+  <input id="url" type="url" placeholder="https://example.com/slides.pdf" autocomplete="off" spellcheck="false">
+  <div class="row">
+    <button id="convert" class="primary">Convert</button>
+    <label class="file">or pick a PDF<input id="file" type="file" accept="application/pdf" hidden></label>
+  </div>
+  <div class="bar"><div id="progress"></div></div>
+  <div id="status"></div>
+  <div id="actions" class="row" hidden>
+    <button id="download" class="primary">Download .pptx</button>
+    <button id="drive" class="secondary">Open in Google Slides</button>
+  </div>
+</main>
+<script src="/vendor/pptxgen.bundle.js" defer></script>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
